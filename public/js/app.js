@@ -89,9 +89,6 @@ function updateNav() {
     const missing = state.answers.flatMap((value, i) => (value === null ? [i + 1] : []));
     ui.aviso.textContent = `Responda todas as perguntas para analisar. Faltam: ${missing.join(', ')}.`;
     ui.aviso.hidden = false;
-  } else if (!answered) {
-    ui.aviso.textContent = 'Selecione uma resposta para continuar.';
-    ui.aviso.hidden = false;
   } else {
     ui.aviso.hidden = true;
   }
