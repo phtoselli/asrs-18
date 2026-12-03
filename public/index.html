@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASRS-18 · Escala de Autoavaliação de TDAH para Adultos</title>
+  <meta name="description" content="ASRS-18 (ASRS-v1.1): escala de autoavaliação de TDAH para adultos, em português. Tudo roda no seu navegador; nenhuma resposta é coletada.">
+  <meta name="theme-color" content="#1D4ED8">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <span class="brand">
+        <svg class="brand__mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <rect width="28" height="28" rx="8" fill="#1D4ED8"/>
+          <path d="M6 14h4l3-7 3 14 3-7h3" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        ASRS-18
+      </span>
+      <span class="site-header__meta">ASRS-v1.1</span>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+
+    <!-- Tela 1: início -->
+    <section id="tela-inicio" class="screen" aria-labelledby="titulo-inicio">
+      <span class="pill">Escala de Autoavaliação · Adultos</span>
+      <h1 id="titulo-inicio" class="title" tabindex="-1">TDAH: autoavaliação para adultos</h1>
+      <p class="lead">A escala de autoavaliação dos adultos - conhecida como ASRS-v1.1 ou ASRS-18 - é uma lista de sintomas que leva cerca de cinco minutos para ser preenchida.</p>
+
+      <ul class="stats" aria-label="Sobre o questionário">
+        <li class="stat"><strong>18</strong><span>perguntas</span></li>
+        <li class="stat"><strong>~5 min</strong><span>para responder</span></li>
+      </ul>
+
+      <div class="callout callout--privacy">
+        <svg class="callout__icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <div>
+          <p class="callout__title">Suas respostas não saem do seu dispositivo</p>
+          <p>Nada é coletado, salvo ou enviado. Sem cadastro, cookies, analytics ou armazenamento local. Ao fechar ou recarregar a página, as respostas desaparecem.</p>
+        </div>
+      </div>
+
+      <h2 class="subtitle">Instruções</h2>
+      <p>Complete as partes A e B do quadro de sintomas marcando o quadrado que melhor representa a frequência da ocorrência do sintoma em questão.</p>
+
+      <button type="button" class="btn btn--primary btn--block" id="btn-iniciar">
+        Iniciar
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+
+      <div class="callout">
+        <div>
+          <p class="callout__title">Importante</p>
+          <p>O questionário é apenas um ponto de partida para levantamento de alguns possíveis sintomas primários do TDAH. O diagnóstico correto e preciso do TDAH só pode ser feito através de uma longa anamnese (entrevista) com um profissional médico especializado (psiquiatra, neurologista, neuropediatra). Muitos dos sintomas abaixo relacionados podem estar associados a outras comorbidades correlatas ao TDAH e outras condições clínicas e psicológicas. Qualquer diagnóstico só pode ser fornecido por um profissional médico.</p>
+        </div>
+      </div>
+
+      <noscript>
+        <p class="callout">Este questionário precisa de JavaScript ativado no navegador. Todo o cálculo é feito no seu próprio dispositivo.</p>
+      </noscript>
+    </section>
+
+    <!-- Tela 2: perguntas (uma por vez) -->
+    <section id="tela-questionario" class="screen" aria-labelledby="pergunta-texto" hidden>
+      <div class="quiz-head">
+        <div class="quiz-head__row">
+          <span class="pill" id="pergunta-parte">Parte A</span>
+          <span class="quiz-head__count" id="pergunta-contador" aria-live="polite">Pergunta 1 de 18</span>
+        </div>
+        <progress id="progresso" class="progress" max="18" value="1" aria-label="Progresso do questionário">1 de 18</progress>
+      </div>
+
+      <form id="form-pergunta" class="quiz" novalidate>
+        <fieldset class="options">
+          <legend id="pergunta-texto" class="question" tabindex="-1"></legend>
+          <div id="opcoes" class="options__list"></div>
+        </fieldset>
+
+        <p id="aviso-pendente" class="hint" hidden></p>
+
+        <div class="quiz-nav">
+          <button type="button" class="btn btn--secondary" id="btn-voltar">Voltar</button>
+          <button type="submit" class="btn btn--primary" id="btn-proxima">Próxima</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Tela 3: resultado -->
+    <section id="tela-resultado" class="screen" aria-labelledby="titulo-resultado" hidden>
+      <p class="print-only print-meta">ASRS-18 (ASRS-v1.1) · Respondido em <span id="data-resultado"></span></p>
+      <h1 id="titulo-resultado" class="title" tabindex="-1">Resultado</h1>
+
+      <div class="callout callout--strong">
+        <svg class="callout__icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+        <p>O questionário é apenas um ponto de partida para levantamento de alguns possíveis sintomas primários do TDAH. O diagnóstico correto e preciso do TDAH só pode ser feito através de uma longa anamnese (entrevista) com um profissional médico especializado (psiquiatra, neurologista, neuropediatra). Qualquer diagnóstico só pode ser fornecido por um profissional médico.</p>
+      </div>
+
+      <section class="card" aria-labelledby="titulo-parte-a">
+        <div class="card__head">
+          <h2 id="titulo-parte-a" class="subtitle">Parte A</h2>
+          <span class="muted">marcações na área sombreada</span>
+        </div>
+        <p class="score"><strong id="parte-a-total">0</strong> <span>/ 6</span></p>
+        <div class="meter" id="parte-a-meter" aria-hidden="true"></div>
+        <p id="parte-a-texto"></p>
+      </section>
+
+      <section class="card" aria-labelledby="titulo-parte-b">
+        <div class="card__head">
+          <h2 id="titulo-parte-b" class="subtitle">Parte B</h2>
+          <span class="muted">marcações na área sombreada</span>
+        </div>
+        <p class="score"><strong id="parte-b-total">0</strong> <span>/ 12</span></p>
+        <div id="parte-b-lista-wrap">
+          <p class="muted" id="parte-b-lista-titulo">Perguntas com marcação na área sombreada:</p>
+          <ul class="chips" id="parte-b-lista" aria-labelledby="parte-b-lista-titulo"></ul>
+        </div>
+        <p id="parte-b-texto"></p>
+      </section>
+
+      <section aria-labelledby="titulo-respostas" class="answers">
+        <h2 id="titulo-respostas" class="subtitle">Suas respostas</h2>
+        <p class="muted">Leve esta tabela para a consulta médica.</p>
+        <table class="answers-table" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Nº</th>
+              <th scope="col" role="columnheader">Pergunta</th>
+              <th scope="col" role="columnheader">Resposta</th>
+              <th scope="col" role="columnheader">Área sombreada</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-respostas" role="rowgroup"></tbody>
+        </table>
+      </section>
+
+      <section class="card card--soft criteria" aria-labelledby="titulo-criterios">
+        <h2 id="titulo-criterios" class="subtitle">Outros critérios</h2>
+        <p>O questionário ASRS-18 é útil para avaliar apenas o primeiro dos critérios (critério A) para se fazer o diagnóstico. Existem outros critérios que também são necessários na avaliação médica.</p>
+        <p><strong>Critério B:</strong> Alguns desses sintomas devem estar presentes desde precocemente (antes dos 12 anos).</p>
+        <p><strong>Critério C:</strong> Se os problemas causados pelos sintomas existem em pelo menos dois contextos diferentes (exemplo: no trabalho, na vida social, na faculdade e no relacionamento conjugal ou familiar).</p>
+        <p><strong>Critério D:</strong> Há problemas evidentes de vida diária por conta dos sintomas.</p>
+        <p><strong>Critério E:</strong> A existência de outro(s) transtorno(s) como depressão, deficiência mental, psicose, etc. Se for o caso, os sintomas não podem ser atribuídos exclusivamente ao TDAH.</p>
+      </section>
+
+      <div class="actions no-print">
+        <button type="button" class="btn btn--primary btn--block" id="btn-imprimir">Imprimir / salvar PDF</button>
+        <button type="button" class="btn btn--secondary btn--block" id="btn-refazer">Refazer teste</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <h2 class="site-footer__title">Referências</h2>
+      <ul class="refs">
+        <li><a href="https://www12.senado.leg.br/institucional/sis/pdfs/asrs-18-tdah-adultos" rel="noopener noreferrer">Senado Federal (SIS) · TDAH: autoavaliação para adultos — ASRS-18</a> (versão em português usada neste app)</li>
+        <li><a href="https://www.hcp.med.harvard.edu/ncs/asrs.php" rel="noopener noreferrer">Harvard Medical School · Adult ADHD Self-Report Scales (ASRS)</a></li>
+        <li><a href="https://www.hcp.med.harvard.edu/ncs/ftpdir/adhd/18Q_ASRS_English.pdf" rel="noopener noreferrer">Adult ADHD Self-Report Scale (ASRS-v1.1) Symptom Checklist (PDF, inglês)</a></li>
+        <li>Kessler RC, Adler L, Ames M, Demler O, Faraone S, Hiripi E, Howes MJ, Jin R, Secnik K, Spencer T, Ustun TB, Walters EE. <a href="https://pubmed.ncbi.nlm.nih.gov/15841682/" rel="noopener noreferrer">The World Health Organization Adult ADHD Self-Report Scale (ASRS): a short screening scale for use in the general population</a>. Psychological Medicine, 2005;35(2):245-256.</li>
+        <li><a href="https://www.tdah.org.br" rel="noopener noreferrer">www.tdah.org.br</a></li>
+      </ul>
+      <p class="copyright">Adult ADHD Self-Report Scale (ASRS-v1.1). Copyright © New York University and President and Fellows of Harvard College. All rights reserved.</p>
+      <p class="copyright">Este site não coleta nenhum dado. Ele não substitui avaliação médica.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Worker só com arquivos estáticos (sem código de servidor).
+# Docs: https://developers.cloudflare.com/workers/static-assets/
+name = "asrs18"
+compatibility_date = "2026-12-01"
+
+# Publica apenas no domínio próprio (sem *.workers.dev nem URLs de preview).
+workers_dev = false
+preview_urls = false
+
+routes = [
+  { pattern = "asrs18.pedrotoselli.com", custom_domain = true }
+]
+
+[assets]
+directory = "./public"
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"

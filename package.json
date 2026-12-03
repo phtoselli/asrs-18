@@ -1,0 +1,19 @@
+{
+  "name": "asrs-18",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ASRS-18 (ASRS-v1.1): escala de autoavaliação de TDAH para adultos, em português. Estático, sem backend e sem coleta de dados.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "node --test \"tests/*.test.js\"",
+    "check": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  }
+}
