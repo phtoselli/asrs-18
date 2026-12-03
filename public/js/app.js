@@ -97,6 +97,39 @@ function updateNav() {
   }
 }
 
+// Avanço automático: ao escolher uma resposta com clique/toque (ou Espaço),
+// vai para a próxima pergunta após uma pausa curta, para a seleção ficar visível.
+// As setas do teclado só mudam a seleção (não avançam), para quem navega
+// pelo teclado poder percorrer as opções; Enter confirma. Na última pergunta
+// não avança sozinho: "Analisar" continua sendo um clique explícito.
+const AUTO_ADVANCE_MS = 250;
+let advanceTimer = null;
+let explicitChoice = false;
+
+function cancelAutoAdvance() {
+  clearTimeout(advanceTimer);
+  advanceTimer = null;
+}
+
+function goNext() {
+  cancelAutoAdvance();
+  if (state.answers[state.index] === null) return;
+  if (state.index < QUESTIONS.length - 1) {
+    state.index += 1;
+    renderQuestion();
+  } else if (isComplete(state.answers)) {
+    renderResult();
+  }
+}
+
+ui.opcoes.addEventListener('pointerdown', () => {
+  explicitChoice = true;
+});
+
+ui.opcoes.addEventListener('keydown', (event) => {
+  explicitChoice = event.key === ' ';
+});
+
 ui.opcoes.addEventListener('change', (event) => {
   const target = event.target;
   if (!(target instanceof HTMLInputElement) || target.name !== 'resposta') return;
@@ -106,18 +139,24 @@ ui.opcoes.addEventListener('change', (event) => {
   updateNav();
 });
 
+// "click" também dispara ao clicar na resposta já marcada (ao revisar uma pergunta).
+ui.opcoes.addEventListener('click', (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLInputElement) || target.name !== 'resposta') return;
+  const isExplicit = explicitChoice;
+  explicitChoice = false;
+  if (!isExplicit || state.index === QUESTIONS.length - 1) return;
+  cancelAutoAdvance();
+  advanceTimer = setTimeout(goNext, AUTO_ADVANCE_MS);
+});
+
 ui.form.addEventListener('submit', (event) => {
   event.preventDefault();
-  if (state.answers[state.index] === null) return;
-  if (state.index < QUESTIONS.length - 1) {
-    state.index += 1;
-    renderQuestion();
-  } else if (isComplete(state.answers)) {
-    renderResult();
-  }
+  goNext();
 });
 
 ui.voltar.addEventListener('click', () => {
+  cancelAutoAdvance();
   if (state.index === 0) {
     showScreen('inicio', $('titulo-inicio'));
     return;
@@ -168,6 +207,7 @@ function renderResult() {
 }
 
 function restart() {
+  cancelAutoAdvance();
   state.answers.fill(null);
   state.index = 0;
   for (const id of ['parte-a-meter', 'parte-b-lista', 'tabela-respostas']) $(id).replaceChildren();
